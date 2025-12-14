@@ -40,7 +40,8 @@ docker cp . hadoop_all_in_one:/workspace
 Vào container:
 
 ```bash
-docker exec -it hadoop_all_in_one bash
+docker start workspace
+docker exec -it workspace bash
 cd /workspace
 ls
 ```
@@ -85,7 +86,7 @@ head result.txt
 Chạy **ngoài container**:
 
 ```bash
-docker cp hadoop_all_in_one:/naive_bayes/result.txt ./result.txt
+docker cp workspace:/naive_bayes/result.txt ./result.txt
 ```
 
 ---
@@ -101,8 +102,8 @@ exit
 ### Bước 2: Xóa thư mục làm việc cũ trong container
 
 ```bash
-docker exec hadoop_all_in_one rm -rf /naive_bayes
-docker exec hadoop_all_in_one mkdir /naive_bayes
+docker exec workspace rm -rf /naive_bayes
+docker exec workspace mkdir /naive_bayes
 ```
 
 👉 Container **sạch**, không còn file cũ
@@ -114,7 +115,7 @@ docker exec hadoop_all_in_one mkdir /naive_bayes
 Chạy **ngoài container**:
 
 ```bash
-docker cp . hadoop_all_in_one:/naive_bayes
+docker cp . workspace:/naive_bayes
 ```
 
 ---
@@ -122,7 +123,7 @@ docker cp . hadoop_all_in_one:/naive_bayes
 ### Bước 4: Vào lại container
 
 ```bash
-docker exec -it hadoop_all_in_one bash
+docker exec -it workspace bash
 cd /workspace
 ls
 ```
